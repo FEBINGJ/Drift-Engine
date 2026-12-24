@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drift-engine"
+version = "0.1.0"
+description = "Platform-independent behaviour drift detection engine"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "pydantic>=2", "scipy", "scikit-learn"]
+
+[project.optional-dependencies]
+ml = ["xgboost", "flwr"]
+torch = ["torch"]
+explain = ["shap"]
+backend = ["fastapi", "uvicorn[standard]", "sqlalchemy", "alembic", "psycopg2-binary", "apscheduler"]
+dev = ["pytest", "httpx", "jupyterlab", "matplotlib", "seaborn"]
+
+[tool.setuptools.packages.find]
+include = ["engine*", "backend*", "simulator*", "federation*"]
+
+[tool.pytest.ini_options]
+testpaths = ["engine/tests", "backend/tests"]

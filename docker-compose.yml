@@ -1,0 +1,17 @@
+# Starts PostgreSQL only (the backend and frontend run on your machine while developing).
+# Port 5433 is used so it does not clash with a PostgreSQL already installed on 5432.
+# Packaging the whole system in Docker comes in Phase 10.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: drift
+      POSTGRES_PASSWORD: drift
+      POSTGRES_DB: drift
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

@@ -1,0 +1,20 @@
+# Same packages as pyproject.toml, for people who prefer pip install -r.
+# PyTorch and SHAP are NOT listed here: they are installed later (Phase 4), see docs/windows-notes.md.
+numpy
+pandas
+scipy
+scikit-learn
+pydantic>=2
+xgboost
+flwr
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+psycopg2-binary
+apscheduler
+matplotlib
+seaborn
+jupyterlab
+pytest
+httpx
