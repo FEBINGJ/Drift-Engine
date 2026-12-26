@@ -8,7 +8,8 @@ organisations never share their logs.
 profile, the Reports API adapter and a Workspace simulator, so the engine can score Workspace activity before any live connection.
 Follow `docs/phase-3-5-runbook.md` (earlier phases: `phase-1-runbook.md` to `phase-3-runbook.md`; method: `docs/baseline-and-drift.md`;
 Workspace mapping and privacy: `docs/workspace-events.md`).
-**Next:** Phase 4 (centralised model): PyTorch autoencoder with Isolation Forest and XGBoost baselines. Needs the Smart App Control decision.
+Phase 4 delivered: the centralised models (PyTorch autoencoder, Isolation Forest, XGBoost) on a time-based split; follow `docs/phase-4-runbook.md` (design: `docs/models.md`).
+**Next:** Phase 5 (federated learning with Flower).
 
 ## What it is
 
@@ -66,7 +67,7 @@ npm run dev
 No `pip install -e .` is needed: the `conftest.py` at the project root makes `engine` and `backend` importable
 when you run pytest or the scripts from the project folder. Use `python -m pip`, `python -m pytest` and
 `python -m uvicorn` on Windows, because the `.exe` launchers can be blocked by Smart App Control.
-PyTorch is not in `requirements.txt`; it is installed in Phase 4 (see `docs/windows-notes.md`).
+PyTorch and SHAP are not in `requirements.txt`; install them with `python -m pip install torch shap` (see `docs/windows-notes.md`).
 
 If Windows blocks PyTorch (Smart App Control), read `docs/windows-notes.md`.
 

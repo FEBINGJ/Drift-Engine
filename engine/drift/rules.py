@@ -4,7 +4,7 @@ Every user is held to the same limit per feature: the organisation-wide 99th per
 (never below a minimum, so rare features alert on their first real occurrence). The score of a day is the largest
 ratio value / limit over all features; a day alerts when any feature exceeds its limit (score > 1).
 
-This is a deliberately fair opponent: the limits are fitted on the whole data set (which even favours the rules slightly),
+This is a deliberately fair opponent: the limits are fitted on whatever table is passed in (Phase 3: the whole data set, which even favours the rules slightly; Phase 4: the training period only),
 and there is no personal baseline and no peer check. Its weakness is the point: one limit for everyone cannot tell a
 heavy normal user from a quiet user who suddenly changes.
 """

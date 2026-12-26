@@ -6,7 +6,7 @@
 | 1. Data | 1-2 | CERT r4.2 slice, adapter, EDA | Clean events (**delivered**, see `phase-1-runbook.md`) |
 | 2. Features | 3 | Per-user daily features | Feature table (**delivered**, see `phase-2-runbook.md`) |
 | 3. Baseline and drift | 4-5 | Rolling baselines, deviation scores, peer comparison | Drift scores (**done**, see `phase-3-runbook.md`) |
-| 4. Centralised model | 6 | Autoencoder, plus Isolation Forest and XGBoost baselines | Reference results |
+| 4. Centralised model | 6 | Autoencoder, plus Isolation Forest and XGBoost baselines | Reference results (**delivered**, see `phase-4-runbook.md`) |
 | 5. Federated learning | 7-8 | 3 to 5 simulated orgs, Flower FedAvg, local fine-tuning | Federated model |
 | 3.5 Workspace profile and adapter | 9 | Feature profiles, 7 new event types, Reports API adapter, Workspace simulator (**delivered**, see `phase-3-5-runbook.md`) | Engine runs on simulated Workspace data |
 | 6a. Backend core | 10-11 | API, upload, database, auth, scheduler, lock callback | Working API |
