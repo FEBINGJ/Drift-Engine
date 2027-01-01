@@ -1,1 +1,1 @@
-"""Request and response shapes (Phase 6)."""
+"""Request and response shapes (pydantic)."""

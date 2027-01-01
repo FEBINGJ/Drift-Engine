@@ -328,3 +328,75 @@ def test_models_rank_future_insider_days_high(case):
     facs = [json.loads(x) for x in top_factors(P[rows], ae.reconstruct(P[rows]), cols, range(len(rows)))]
     hits = [any(i["feature"].startswith(("file_copy", "total_events")) for i in fs[:2]) for fs in facs if fs]
     assert np.mean(hits) > 0.7
+
+
+# ---------------------------------------------------------------------------------------------- Phase 6c: org_model
+def _org_frame(days=40, users=14, seed=0):
+    """A small made-up frame: users with a steady daily pattern and one big spike on the last day of user 0."""
+    import numpy as np
+    import pandas as pd
+    from engine.models.representation import Frame
+    from engine.baseline.profile import DriftConfig
+    from engine.features.profiles import get_profile
+    prof = get_profile("cert")
+    F = len(prof.behaviour)
+    rng = np.random.default_rng(seed)
+    n = users * days
+    keys = pd.DataFrame({"org_id": "o", "user_id": np.repeat([f"u{i}" for i in range(users)], days),
+                         "date": np.tile(pd.date_range("2026-01-01", periods=days).date, users)})
+    keys["group"] = ""
+    spike = np.clip(rng.gamma(1.0, 0.6, (n, F)), 0, 10)
+    drift = np.clip(rng.gamma(1.0, 0.4, (n, F)), 0, 10)
+    spike[days - 1, :] = 10.0
+    scored = np.ones(n, dtype=bool)
+    return Frame(keys, scored, np.zeros((n, F)), spike, drift, list(prof.behaviour), prof, DriftConfig())
+
+
+def test_org_model_trains_saves_and_ranks_an_unusual_day():
+    import numpy as np
+    from engine.models.org_model import OrgModel, train_org_model
+    from engine.models.autoencoder import AEConfig
+    frame = _org_frame()
+    m = train_org_model(frame, AEConfig(epochs=25, patience=5), min_user_days=100, min_users=5, min_days=10)
+    assert m.n_inputs == 2 * len(frame.features) and m.stats["init"] == "scratch" and m.stats["val_days"] > 0
+    assert m.stats["last_date"] == "2026-02-09" and m.stats["users"] == 14
+    P = frame.personal("sqrt")
+    err = m.errors(P)
+    assert err[39] > np.quantile(err, 0.99)                          # the made-up spike is among the hardest to rebuild
+    back = OrgModel.from_bytes(m.to_bytes())                         # arrays only, no pickle, and the same answers
+    assert np.allclose(back.errors(P), err, atol=1e-6) and back.signature() == m.signature() and back.stats == m.stats
+    assert OrgModel.signature_for(frame.features, m.n_inputs) == m.signature()
+    assert OrgModel.signature_for(frame.features[:-1], m.n_inputs) != m.signature()
+
+
+def test_org_model_refuses_a_history_that_is_too_small_and_says_why():
+    import pytest
+    from engine.models.org_model import NotEnoughHistory, train_org_model
+    with pytest.raises(NotEnoughHistory) as e:
+        train_org_model(_org_frame(days=8, users=4))
+    msg = str(e.value)
+    assert "32 scored user-days (need 500)" in msg and "4 users" in msg and "8 days" in msg
+
+
+def test_org_model_time_split_validates_on_the_last_days():
+    import numpy as np
+    from engine.models.org_model import split_by_time
+    dates = np.repeat(np.arange(30), 3)
+    tr, va = split_by_time(dates, np.ones(90, bool), 0.2)
+    assert dates[tr].max() < dates[va].min() and va.sum() == 18 and not (tr & va).any()
+
+
+def test_org_model_can_start_from_a_federated_model_and_keeps_it_if_not_improved():
+    import numpy as np
+    from engine.models.autoencoder import AEConfig, Autoencoder
+    from engine.models.org_model import train_org_model
+    frame = _org_frame()
+    P = frame.personal("sqrt").astype("float32")
+    glob = Autoencoder(P.shape[1], AEConfig(epochs=15, patience=5))
+    glob.fit(P[:400], P[400:])
+    m = train_org_model(frame, init=glob, min_user_days=100, min_users=5, min_days=10)
+    assert m.stats["init"] == "federated" and isinstance(m.stats["fine_tune_improved"], bool)
+    wrong = Autoencoder(10, AEConfig(epochs=1))
+    import pytest
+    with pytest.raises(ValueError):
+        train_org_model(frame, init=wrong, min_user_days=100, min_users=5, min_days=10)

@@ -48,7 +48,9 @@ def main():
         fail("no insider has malicious-window days in the test period; nothing to measure. Rerun step 1 with a smaller --test-frac.")
     print(f"Test period {split['cutoff']} to {test['date'].max()}: {len(test):,} user-days, "
           f"{test['user_id'].nunique()} users, {len(w)} insiders with window days, "
-          f"{int(test['in_window'].sum())} malicious days.\n")
+          f"{int(test['in_window'].sum())} malicious days.")
+    print(f"Personal-deviation input shown to the models: {split.get('personal_transform', 'sqrt')} "
+          f"(sqrt is the default; 'none' is the comparison run, so never mix the two in one table).\n")
 
     budgets = sorted(set(BUDGETS) | {a.budget})
     rows, per = [], {}

@@ -25,9 +25,17 @@ If frontend build tools (for example esbuild, used by Vite) get blocked the same
 
 ## Flower simulation
 
-Flower's simulation mode uses Ray, which can be difficult on native Windows. Use WSL2, or run the federated rounds
-with a plain Python loop.
+Flower's own simulation mode uses Ray, which can be difficult on native Windows. Phase 5 does not use it: it runs Flower's
+FedAvg strategy and message types through an in-process stand-in for the network (`engine/federated/simulation.py`), so it
+needs only `python -m pip install flwr==1.32.1`. Flower 1.32.1 and all its dependencies have Windows wheels for Python 3.14.
+
+## Backend (Phase 6a)
+
+The backend packages (FastAPI, uvicorn, SQLAlchemy, Alembic, APScheduler 3, PyJWT, python-multipart, psycopg2-binary) all have Windows wheels for Python 3.14
+(checked with `pip download --python-version 3.14 --platform win_amd64`); step 0 of Phase 6a confirms it on your machine. By default the database is
+a SQLite file, so no server has to be installed. Run uvicorn without `--workers`: the scheduler lives inside the process. If Windows Defender Firewall asks
+about Python opening port 8000, allow it for private networks only (or cancel: 127.0.0.1 works without it).
 
 ## Ports
 
-PostgreSQL in `docker-compose.yml` uses port 5433 so it does not clash with a local PostgreSQL on 5432.
+The API uses port 8000, the demo's lock receiver 9099. PostgreSQL in `docker-compose.yml` uses port 5433 so it does not clash with a local PostgreSQL on 5432.

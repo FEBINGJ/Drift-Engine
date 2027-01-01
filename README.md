@@ -9,7 +9,12 @@ profile, the Reports API adapter and a Workspace simulator, so the engine can sc
 Follow `docs/phase-3-5-runbook.md` (earlier phases: `phase-1-runbook.md` to `phase-3-runbook.md`; method: `docs/baseline-and-drift.md`;
 Workspace mapping and privacy: `docs/workspace-events.md`).
 Phase 4 delivered: the centralised models (PyTorch autoencoder, Isolation Forest, XGBoost) on a time-based split; follow `docs/phase-4-runbook.md` (design: `docs/models.md`).
-**Next:** Phase 5 (federated learning with Flower).
+Phase 5 delivered: federated learning (Flower FedAvg over `cert-a/b/c`, local fine-tuning, local-only vs federated vs centralised); follow `docs/phase-5-runbook.md` (design: `docs/federated.md`).
+Phase 6a delivered: the backend core (FastAPI, database, two logins, API keys, event and CSV upload, hourly scoring, alerts, Safe/Suspicious/Lock with a signed callback); follow `docs/phase-6a-runbook.md` (design and limits: `docs/backend.md`).
+Phase 6b delivered: the upload workflow (file check before saving, saved column mapping, upload history, sample files, optional hashed ids, scoring right after an upload); follow `docs/phase-6b-runbook.md` (what to send: `docs/upload-format-guide.md`).
+Phase 6c delivered: each organisation's own autoencoder trains by itself once there is enough history, is blended with the drift score, and can be switched, weighted or retrained from the API; follow `docs/phase-6c-runbook.md` (design: `docs/backend.md`).
+Phase 7 delivered (rebuilt on the Drift-proto design): the admin dashboard (React + TypeScript + Tailwind, in `dashboard/`): sign in, overview, alerts and the Safe / Suspicious / Lock decision, users, data sources with a guided upload, reports, settings, audit logs, and a console for the platform owner; follow `docs/phase-7-runbook.md`.
+**Next:** Phase 8 (more organisations).
 
 ## What it is
 
@@ -37,7 +42,8 @@ drift-engine/
 │   └── evaluation/  precision, recall, false-alarm rate, detection delay
 ├── federation/      aggregator (server) and per-organisation configs
 ├── backend/         FastAPI app: auth, ingest, alerts, users, organisations, scheduler
-└── frontend/        React + TypeScript admin dashboard
+├── dashboard/       React + TypeScript + Tailwind admin dashboard (Phase 7)
+└── frontend/        empty Phase 0 placeholder, no longer used (safe to delete)
 ```
 
 ## The one rule

@@ -1,5 +1,7 @@
 # Plan: live monitoring with Google Workspace (scope change, Dec 2026)
 
+**SUPERSEDED on 29 Dec 2026.** Febin dropped live Workspace monitoring (needs a domain, a paid plan after a 14-day trial, and an institution that trusts us). The project is back to CSV upload only. See `claude/roadmap-v3.md`. Phase 3.5 (profiles, adapter, simulator) and Phase 6a stay; the connector phase 6b, Google Cloud setup and the real test domain are cancelled. Kept below for reference only.
+
 Decision: the final-year project will also monitor a Google Workspace domain near-live, not only score uploaded files.
 CERT stays as the labelled data set for training and for the accuracy numbers.
 

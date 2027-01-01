@@ -64,17 +64,19 @@ def alert_threshold(scores, budget: float) -> float:
 
 
 def evaluate_detector(df: pd.DataFrame, score_col: str, budget: float, windows: pd.DataFrame,
-                      floor: Optional[float] = None) -> Dict:
+                      floor: Optional[float] = None, threshold: Optional[float] = None) -> Dict:
     """Alert-level results for one detector at one alert budget.
 
     df       scored user-days: user_id, date, is_insider, in_window and the score column (rows to compare on)
     windows  one row per insider: user_id, window_start (date string), used for detection delay
     floor    optional: alerts also need score > floor (used for the fixed rules, where 1.0 means "at the limit")
+    threshold optional: use this fixed threshold instead of the one that gives `budget` on these days (a threshold set
+             in advance, e.g. from validation days; `budget` is then only recorded)
     Detected = at least one alert on a day inside the insider's window. Delay = days from window start to the first
     alert inside the window. False alerts are counted on normal users only.
     """
     d = df[df[score_col].notna()]
-    thr = alert_threshold(d[score_col].to_numpy(), budget)
+    thr = alert_threshold(d[score_col].to_numpy(), budget) if threshold is None else float(threshold)
     alert = d[score_col].to_numpy() >= thr
     if floor is not None:  # a rule detector never alerts unless its limit is exceeded (score > floor), even under budget
         alert &= d[score_col].to_numpy() > floor

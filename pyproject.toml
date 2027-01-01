@@ -10,10 +10,10 @@ requires-python = ">=3.10"
 dependencies = ["numpy", "pandas", "pydantic>=2", "scipy", "scikit-learn"]
 
 [project.optional-dependencies]
-ml = ["xgboost", "flwr"]
+ml = ["xgboost", "flwr==1.32.1"]
 torch = ["torch"]
 explain = ["shap"]
-backend = ["fastapi", "uvicorn[standard]", "sqlalchemy", "alembic", "psycopg2-binary", "apscheduler"]
+backend = ["fastapi", "uvicorn[standard]", "sqlalchemy>=2.0", "alembic", "psycopg2-binary", "apscheduler>=3.10,<4", "PyJWT>=2.8", "python-multipart", "httpx"]
 dev = ["pytest", "httpx", "jupyterlab", "matplotlib", "seaborn"]
 
 [tool.setuptools.packages.find]

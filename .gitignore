@@ -28,3 +28,8 @@ data/synthetic/*
 *.pkl
 *.joblib
 outputs/
+
+# Local database and signing key (Phase 6a)
+data/drift.db*
+data/.secret_key
+outputs/phase6a/
